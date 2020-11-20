@@ -1,14 +1,17 @@
-import React from 'react';
+// import React from 'react';
 import GoogleMapReact from 'google-map-react';
+import LocationMarker from './LocationMarker'
 
 export const Map = ({ center, zoom }) => {
   return (
-    <div>
+    <div className="map">
       <GoogleMapReact
         bootstrapURLKeys={{ key: '<google-api-key>' }}
         defaultCenter={center}
         defaultZoom={zoom}
-      ></GoogleMapReact>
+      >
+          <LocationMarker lat={center.lat} lng={center.lng} />
+      </GoogleMapReact>
     </div>
   );
 };
